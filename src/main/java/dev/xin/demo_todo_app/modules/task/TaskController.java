@@ -1,7 +1,6 @@
 package dev.xin.demo_todo_app.modules.task;
 
 import org.springframework.web.bind.annotation.RequestMapping;
-import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.RestController;
 
 import dev.xin.demo_todo_app.modules.task.dto.TaskRequestDTO;
