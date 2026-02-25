@@ -1,10 +1,15 @@
 package dev.xin.demo_todo_app.modules.task;
 
-import org.springframework.stereotype.Service;
+import java.util.List;
+import java.util.Optional;
+import java.util.UUID;
 
+import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Transactional;
+
+import dev.xin.demo_todo_app.common.error_handler.ResourceNotFoundException;
 import dev.xin.demo_todo_app.modules.task.dto.TaskRequestDTO;
 import dev.xin.demo_todo_app.modules.task.dto.TaskResponseDTO;
-import jakarta.transaction.Transactional;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
 
@@ -23,5 +28,32 @@ public class TaskService {
         Task savedTask = taskRepository.save(task);
 
         return taskMapper.toResponseDTO(savedTask);
+    }
+
+    @Transactional(readOnly = true)
+    public List<TaskResponseDTO> getAllTask() {
+        log.info("Getting all tasks");
+
+        return taskRepository.findAll().stream().map(taskMapper::toResponseDTO).toList();
+    }
+
+    @Transactional(readOnly = true)
+    public TaskResponseDTO getTaskById(UUID id) {
+        log.info("Get task by id : {}", id);
+
+        return taskRepository.findById(id).map(taskMapper::toResponseDTO)
+                .orElseThrow(() -> new ResourceNotFoundException("Task with ID " + id + " not found"));
+    }
+
+    @Transactional
+    public TaskResponseDTO updateTask(UUID id, TaskRequestDTO taskRequest) {
+        log.info("Updating task");
+        Task existingTask = taskRepository.findById(id)
+                .orElseThrow(() -> new ResourceNotFoundException("Task not found"));
+
+        taskMapper.updateEntityFromDTO(taskRequest, existingTask);
+        Task updatedTask = taskRepository.save(existingTask);
+
+        return taskMapper.toResponseDTO(updatedTask);
     }
 }

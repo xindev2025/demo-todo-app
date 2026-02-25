@@ -8,3 +8,25 @@ Content-Type: application/json
   "status": "OPEN",
   "dueDate": "2026-12-31T23:59:59"
 }
+
+### 
+# get all tasks
+GET http://localhost:8080/api/v1/tasks
+Content-Type: application/json
+
+### 
+# get task by id
+GET http://localhost:8080/api/v1/tasks/019c9436-1f90-7548-97af-02ba74ccc1c0
+Content-Type: application/json
+
+### 
+# update task
+PUT http://localhost:8080/api/v1/tasks/019c9436-1f90-7548-97af-02ba74ccc1c0
+Content-Type: application/json
+
+{
+  "title": "Complete Spring Boot Project",
+  "description": "Finish the Task entity, DTOs, Service, and Controller implementation.",
+  "status": "IN_PROGRESS",
+  "dueDate": "2026-12-31T23:59:59"
+}
