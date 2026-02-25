@@ -1,0 +1,10 @@
+# create task
+POST http://localhost:8080/api/v1/tasks
+Content-Type: application/json
+
+{
+  "title": "Complete Spring Boot Project",
+  "description": "Finish the Task entity, DTOs, Service, and Controller implementation.",
+  "status": "OPEN",
+  "dueDate": "2026-12-31T23:59:59"
+}

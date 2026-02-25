@@ -7,11 +7,8 @@ import org.springframework.boot.autoconfigure.SpringBootApplication;
 public class DemoTodoAppApplication {
 	/**
 	 * TODO
-	 * Create Entity
-	 * Create MapStruct/DTO
-	 * Create Repository
-	 * Create Service
-	 * Create Controller
+	 * complete the APIs for tasks
+	 * add user login using auth0 or 2
 	 */
 	public static void main(String[] args) {
 		SpringApplication.run(DemoTodoAppApplication.class, args);
