@@ -6,6 +6,7 @@ import org.springframework.web.bind.annotation.RestController;
 
 import dev.xin.demo_todo_app.modules.task.dto.TaskRequestDTO;
 import dev.xin.demo_todo_app.modules.task.dto.TaskResponseDTO;
+import dev.xin.demo_todo_app.modules.task.dto.TaskSummaryDTO;
 import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
 
@@ -46,7 +47,7 @@ public class TaskController {
     }
 
     @GetMapping("/pagination")
-    public ResponseEntity<Page<TaskResponseDTO>> getAllTasks(@RequestParam(defaultValue = "0") int page,
+    public ResponseEntity<Page<TaskSummaryDTO>> getAllTasks(@RequestParam(defaultValue = "0") int page,
             @RequestParam(defaultValue = "10") int size) {
         return ResponseEntity.ok(taskService.getAllTasks(page, size));
     }
