@@ -1,6 +1,7 @@
 package dev.xin.demo_todo_app.modules.task;
 
 import org.springframework.web.bind.annotation.RequestMapping;
+import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.RestController;
 
 import dev.xin.demo_todo_app.modules.task.dto.TaskRequestDTO;
@@ -11,6 +12,7 @@ import lombok.RequiredArgsConstructor;
 import java.util.List;
 import java.util.UUID;
 
+import org.springframework.data.domain.Page;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.DeleteMapping;
@@ -41,6 +43,12 @@ public class TaskController {
     @GetMapping
     public ResponseEntity<List<TaskResponseDTO>> getAllTask() {
         return ResponseEntity.ok(taskService.getAllTask());
+    }
+
+    @GetMapping("/pagination")
+    public ResponseEntity<Page<TaskResponseDTO>> getAllTasks(@RequestParam(defaultValue = "0") int page,
+            @RequestParam(defaultValue = "10") int size) {
+        return ResponseEntity.ok(taskService.getAllTasks(page, size));
     }
 
     @PutMapping("/{id}")

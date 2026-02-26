@@ -3,12 +3,17 @@ package dev.xin.demo_todo_app.modules.task;
 import java.util.List;
 import java.util.UUID;
 
+import org.springframework.data.domain.Page;
+import org.springframework.data.domain.PageRequest;
+import org.springframework.data.domain.Pageable;
+import org.springframework.data.domain.Sort;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
 import dev.xin.demo_todo_app.common.error_handler.ResourceNotFoundException;
 import dev.xin.demo_todo_app.modules.task.dto.TaskRequestDTO;
 import dev.xin.demo_todo_app.modules.task.dto.TaskResponseDTO;
+import dev.xin.demo_todo_app.modules.task.dto.TaskSummaryDTO;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
 
@@ -35,6 +40,14 @@ public class TaskService {
         // for better performance add pagination
         // add filters
         return taskRepository.findAll().stream().map(taskMapper::toResponseDTO).toList();
+    }
+
+    // optimized query for find all
+    @Transactional(readOnly = true)
+    public Page<TaskSummaryDTO> getAllTasks(int page, int size) {
+        Pageable pageable = PageRequest.of(page, size, Sort.by("createdAt").descending());
+
+        return taskRepository.findAllTaskSumaries(pageable);
     }
 
     @Transactional(readOnly = true)

@@ -14,6 +14,11 @@ Content-Type: application/json
 GET http://localhost:8080/api/v1/tasks
 Content-Type: application/json
 
+###
+# get all tasks with optimized query
+GET http://localhost:8080/api/v1/tasks/pagination
+Content-Type: application/json
+
 ### 
 # get task by id
 GET http://localhost:8080/api/v1/tasks/019c9436-1f90-7548-97af-02ba74ccc1c0
@@ -33,5 +38,5 @@ Content-Type: application/json
 
 ### 
 # delete task
-DELETE http://localhost:8080/api/v1/tasks/019c9436-1f90-7548-97af-02ba74ccc1c0
+DELETE http://localhost:8080/api/v1/tasks/019c9a56-0af0-72a1-b986-0e8435fdb7dd
 Content-Type: application/json
