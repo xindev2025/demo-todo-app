@@ -32,7 +32,8 @@ public class TaskService {
     @Transactional(readOnly = true)
     public List<TaskResponseDTO> getAllTask() {
         log.info("Getting all tasks");
-
+        // for better performance add pagination
+        // add filters
         return taskRepository.findAll().stream().map(taskMapper::toResponseDTO).toList();
     }
 
@@ -54,5 +55,16 @@ public class TaskService {
         Task updatedTask = taskRepository.save(existingTask);
 
         return taskMapper.toResponseDTO(updatedTask);
+    }
+
+    @Transactional
+    public void deleteTask(UUID id) {
+
+        if (!taskRepository.existsById(id)) {
+            throw new ResourceNotFoundException("Task with ID " + id + " not found");
+        }
+
+        taskRepository.deleteById(id);
+        log.info("task deleted: {}", id);
     }
 }
