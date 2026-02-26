@@ -8,7 +8,6 @@ import org.springframework.data.jpa.repository.JpaRepository;
 import org.springframework.data.jpa.repository.Query;
 import org.springframework.stereotype.Repository;
 
-import dev.xin.demo_todo_app.modules.task.dto.TaskResponseDTO;
 import dev.xin.demo_todo_app.modules.task.dto.TaskSummaryDTO;
 
 @Repository
