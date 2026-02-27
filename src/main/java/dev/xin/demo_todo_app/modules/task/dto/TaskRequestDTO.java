@@ -4,6 +4,8 @@ import java.time.LocalDateTime;
 
 import dev.xin.demo_todo_app.modules.task.TaskStatus;
 import jakarta.validation.constraints.NotBlank;
+import jakarta.validation.constraints.NotNull;
+import jakarta.validation.constraints.Pattern;
 import jakarta.validation.constraints.Size;
 import lombok.AllArgsConstructor;
 import lombok.Builder;
@@ -22,7 +24,9 @@ public class TaskRequestDTO {
     @Size(max = 500, message = "Description must not exceed 500 characters")
     private String description;
 
-    private TaskStatus status;
+    @NotNull(message = "Task status must not be empty")
+    @Pattern(regexp = "^(OPEN|IN_PROGRESS|COMPLETED|BACKLOG|CANCELLED)$", message = "Invalid status")
+    private String status;
 
     private LocalDateTime dueDate;
 }
