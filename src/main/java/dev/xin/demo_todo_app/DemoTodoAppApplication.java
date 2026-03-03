@@ -10,7 +10,7 @@ import static org.springframework.data.web.config.EnableSpringDataWebSupport.Pag
 public class DemoTodoAppApplication {
 	/**
 	 * TODO
-	 * add user login using auth0 or 2
+	 * add user services and
 	 * in future try to add phantom token pattern after adding auth2 and login page
 	 */
 	public static void main(String[] args) {

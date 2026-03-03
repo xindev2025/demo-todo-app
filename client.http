@@ -1,5 +1,8 @@
+@baseUrl = http://localhost:8080/api/v1
+@token = eyJhbGciOiJFUzI1NiIsImtpZCI6ImIxODc5M2ExLTc0ODQtNGY3My1hZmQ4LTZiMzdkMjAyNzY5MCIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJodHRwczovL3J3c2dleGp0dGt6cGRzaXFjdG9vLnN1cGFiYXNlLmNvL2F1dGgvdjEiLCJzdWIiOiJhNDhiNDNmNS1lYWZiLTRjODUtOGFjZC1lMDEzYjY1MjY0YzEiLCJhdWQiOiJhdXRoZW50aWNhdGVkIiwiZXhwIjoxNzcyNTU1MDE0LCJpYXQiOjE3NzI1NTE0MTQsImVtYWlsIjoieGluZGV2MjAyNUBnbWFpbC5jb20iLCJwaG9uZSI6IiIsImFwcF9tZXRhZGF0YSI6eyJwcm92aWRlciI6ImVtYWlsIiwicHJvdmlkZXJzIjpbImVtYWlsIl19LCJ1c2VyX21ldGFkYXRhIjp7ImVtYWlsX3ZlcmlmaWVkIjp0cnVlfSwicm9sZSI6ImF1dGhlbnRpY2F0ZWQiLCJhYWwiOiJhYWwxIiwiYW1yIjpbeyJtZXRob2QiOiJwYXNzd29yZCIsInRpbWVzdGFtcCI6MTc3MjU1MTQxNH1dLCJzZXNzaW9uX2lkIjoiYWI4ZTUwZDktMTkxNy00ODhlLWFlZjgtYzlhYjlhM2IyZGE4IiwiaXNfYW5vbnltb3VzIjpmYWxzZX0.UaUirjtAvjZjEHixL4z6mJCWmiDhPAuGeiJ88dl64yMuSayDkdm24MMac-7IdqzUOq-dPUMTtKOs6pnvIbAhtw
+
 # create task
-POST http://localhost:8080/api/v1/tasks
+POST {{baseUrl}}/tasks
 Content-Type: application/json
 
 {
@@ -11,22 +14,23 @@ Content-Type: application/json
 
 ### 
 # get all tasks
-GET http://localhost:8080/api/v1/tasks
+GET {{baseUrl}}/tasks
+Authorization: Bearer {{token}}
 Content-Type: application/json
 
 ###
 # get all tasks with optimized query
-GET http://localhost:8080/api/v1/tasks/pagination
+GET {{baseUrl}}/tasks/pagination
 Content-Type: application/json
 
 ### 
 # get task by id
-GET http://localhost:8080/api/v1/tasks/019c9436-1f90-7548-97af-02ba74ccc1c0
+GET {{baseUrl}}/tasks/019c9436-1f90-7548-97af-02ba74ccc1c0
 Content-Type: application/json
 
 ### 
 # update task
-PUT http://localhost:8080/api/v1/tasks/019c9a8d-d9eb-7081-b23e-061546a16342
+PUT {{baseUrl}}/tasks/019c9a8d-d9eb-7081-b23e-061546a16342
 Content-Type: application/json
 
 {
@@ -38,5 +42,16 @@ Content-Type: application/json
 
 ### 
 # delete task
-DELETE http://localhost:8080/api/v1/tasks/019c9a56-0af0-72a1-b986-0e8435fdb7dd
+DELETE {{baseUrl}}/tasks/019c9a56-0af0-72a1-b986-0e8435fdb7dd
+Content-Type: application/json
+
+###
+# after user able to sign in
+POST {{baseUrl}}/auth/login-sync
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+###
+GET  {{baseUrl}}/auth/me
+Authorization: Bearer {{token}}
 Content-Type: application/json
